@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi San Valentín?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 50px 60px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      animation: fadeIn 1.2s ease;
+      max-width: 90%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.15em;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #yes {
+      background: #ffffff;
+      color: #0077ff;
+      font-weight: bold;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+      background: #0077ff;
+      color: white;
+    }
+
+    #no {
+      background: #ff4d6d;
+      color: white;
+      position: relative;
+    }
+
+    .music-btn {
+      font-size: 0.95em;
+      opacity: 0.85;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .hearts {
+      position: absolute;
+      font-size: 26px;
+      animation: float 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música -->
+  <audio id="music" loop preload="auto">
+    <source src="tonos_de_azules.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>💙 ¿Quieres ser mi San Valentín? 💙</h1>
+    <p>Quisiera que mi mano sea la que busques, para decirte que ya no te preocupes ✨</p>
+
+    <div class="buttons">
+      <button id="yes">Sí 💘</button>
+      <button id="no">No 😢</button>
+    </div>
+
+    <div class="music-btn" id="musicBtn">
+      ▶ Tocar música
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+
+    // Botón NO escapa
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Reproducir música
+    musicBtn.addEventListener("click", () => {
+      music.play().then(() => {
+        musicBtn.innerHTML = "🎵 Sonando...";
+      }).catch(() => {
+        alert("No se pudo reproducir la música 😢");
+      });
+    });
+
+    // Botón SÍ
+    yesBtn.addEventListener("click", () => {
+      card.innerHTML = `
+        <h1>🥹 Sabía que dirías que sí</h1>
+        <p>Ahora oficialmente eres mi San Valentín 💙</p>
+        <p>Te quiere mucho <b>Jaysy</b> ✨</p>
+      `;
+      music.play();
+      createHearts();
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.innerHTML = "💙";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-30px";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
